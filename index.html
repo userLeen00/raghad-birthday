@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>🔒 something suspicious...</title>
+  <meta name="description" content="a locked file. do not open before the timer ends.">
+  <meta name="theme-color" content="#0a0a14">
+  <meta property="og:title" content="🔒 a locked file is waiting for you">
+  <meta property="og:description" content="it opens when the timer hits zero. no cheating.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="phase-lock">
+
+  <!-- ============ 0. GATE (unlocks audio on first tap) ============ -->
+  <div id="gate" class="gate">
+    <div class="gate-card">
+      <div class="gate-icon" aria-hidden="true">📡</div>
+      <p class="mono dim">incoming transmission…</p>
+      <h1 class="gate-title">1 new file for <span data-name></span></h1>
+      <button id="gateBtn" class="btn-neon" type="button">accept file 👀</button>
+      <p class="mono tiny dim">🔊 sound on for the full experience</p>
+    </div>
+  </div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand"><span class="status-dot"></span><span data-os-name></span><span class="ver mono">v2.0</span></div>
+    <div class="topbar-right">
+      <span class="clock mono" id="clock" title="Amman time"></span>
+      <button id="musicBtn" class="icon-btn" type="button" hidden aria-label="Pause the song">⏸ song</button>
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="Mute sound">🔊</button>
+    </div>
+  </header>
+
+  <!-- ============ 1. COUNTDOWN / LOCK SCREEN ============ -->
+  <main id="lock" class="screen lock">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="lock-inner">
+      <p class="mono kicker">&gt; system.scan() — <span class="warn">anomaly detected</span></p>
+      <h1 class="glitch" id="lockTitle" data-text="Something suspicious is happening...">Something suspicious is happening...</h1>
+      <p class="lock-sub">a file addressed to <b data-name></b> is locked until <b id="unlockDateLabel">Dec 2</b>. it knows you're curious.</p>
+
+      <div class="countdown" id="countdown" role="timer" aria-label="Time left">
+        <div class="unit"><span class="num" id="cdD">00</span><span class="lbl">days</span></div>
+        <span class="sep">:</span>
+        <div class="unit"><span class="num" id="cdH">00</span><span class="lbl">hrs</span></div>
+        <span class="sep">:</span>
+        <div class="unit"><span class="num" id="cdM">00</span><span class="lbl">min</span></div>
+        <span class="sep">:</span>
+        <div class="unit"><span class="num" id="cdS">00</span><span class="lbl">sec</span></div>
+      </div>
+
+      <div class="decrypt">
+        <div class="decrypt-row mono"><span>🔐 decrypting surprise.zip</span><span id="decryptPct">0%</span></div>
+        <div class="bar"><div id="decryptBar"></div></div>
+      </div>
+
+      <div class="unlock-zone" id="unlockZone">
+        <button id="unlockBtn" class="unlock-btn" type="button">
+          <span class="lock-ic" aria-hidden="true">🔒</span><span class="unlock-label">UNLOCK</span>
+        </button>
+      </div>
+      <p id="taunt" class="taunt mono" aria-live="polite">psst… something special is waiting 🎁</p>
+      <p id="attempts" class="attempts mono" aria-live="polite"></p>
+    </div>
+    <div class="terminal mono" id="terminal" aria-hidden="true"></div>
+  </main>
+
+  <!-- ============ 2. MEME TAKEOVER ============ -->
+  <div id="chaos" class="chaos" hidden>
+    <div class="chaos-marquee mono" aria-hidden="true"><span>🦠 BIRTHDAY VIRUS DETECTED 🦠 SYSTEM COMPROMISED BY VIBES 🦠 BIRTHDAY VIRUS DETECTED 🦠 SYSTEM COMPROMISED BY VIBES 🦠&nbsp;</span></div>
+    <div id="chaosLayer" class="chaos-layer"></div>
+    <div id="notifs" class="notifs" aria-live="polite"></div>
+    <div id="reboot" class="reboot" hidden>
+      <div class="reboot-box mono">
+        <p class="reboot-title">rebooting in <b>PARTY MODE</b>…</p>
+        <div class="bar"><div id="rebootBar"></div></div>
+        <pre id="rebootLog"></pre>
+      </div>
+    </div>
+    <button id="skipChaos" class="skip mono" type="button">skip the chaos →</button>
+  </div>
+
+  <!-- ============ 3. CELEBRATION ============ -->
+  <main id="party" class="screen party" hidden>
+    <div id="balloons" class="balloons" aria-hidden="true"></div>
+
+    <section class="hero">
+      <div class="hero-text">
+        <p class="chip mono">🎉 party mode: ON</p>
+        <h1 class="hb-title" id="hbTitle" aria-label="Happy birthday"></h1>
+        <h2 class="hb-name"><span data-name></span><span class="name-star" aria-hidden="true">✦</span></h2>
+        <div class="stickers" aria-hidden="true">
+          <span class="sticker s1">main character</span>
+          <span class="sticker s2">it's ur era ✨</span>
+          <span class="sticker s3">aura +1000</span>
+          <span class="sticker s4">no cap 🧢</span>
+        </div>
+        <p class="hint mono">tap literally anything. everything does something.</p>
+      </div>
+
+      <div class="buddy-wrap">
+        <div class="bubble" id="buddyBubble">it's ur day!! 🥳</div>
+        <button class="buddy dance-1" id="buddy" type="button" aria-label="Poke the party buddy">
+          <span class="hat"><span class="pom"></span></span>
+          <span class="body">
+            <span class="eye l"></span><span class="eye r"></span>
+            <span class="blush l"></span><span class="blush r"></span>
+            <span class="mouth"></span>
+          </span>
+          <span class="arm l"></span><span class="arm r"></span>
+          <span class="leg l"></span><span class="leg r"></span>
+        </button>
+        <p class="buddy-label mono">↑ poke the party buddy</p>
+      </div>
+    </section>
+
+    <div class="pop-counter mono" id="popCounter">🎈 popped: <b id="popCount">0</b></div>
+
+    <div class="cards">
+      <!-- CAKE -->
+      <section class="card cake-card" style="--accent: var(--orange)">
+        <header class="card-head">
+          <h3>make a wish, then blow 🎂</h3>
+          <p>tap each candle, or blow into your mic for real.</p>
+        </header>
+        <div class="cake-stage" id="cakeStage">
+          <div class="wish-banner" id="wishBanner">wish sent ✨ <small>(we don't snitch)</small></div>
+          <div class="cake">
+            <div class="candles" id="candles"></div>
+            <div class="tier top"><span class="drip"></span><span class="sprinkles"></span></div>
+            <div class="tier bottom"><span class="drip"></span><span class="sprinkles"></span></div>
+            <div class="plate"></div>
+          </div>
+        </div>
+        <div class="cake-actions">
+          <button class="btn-pop" id="micBtn" type="button">🎤 blow for real</button>
+          <button class="btn-pop ghost" id="relightBtn" type="button" hidden>🔥 relight</button>
+        </div>
+        <div class="mic-meter" id="micMeter" hidden><div id="micLevel"></div></div>
+      </section>
+
+      <!-- AURA METER -->
+      <section class="card aura-card" style="--accent: var(--purple)">
+        <header class="card-head">
+          <h3>charge the birthday aura ⚡</h3>
+          <p>spam the button. don't let it drop.</p>
+        </header>
+        <div class="aura">
+          <div class="aura-ring" id="auraRing"><span id="auraPct">0%</span></div>
+          <p class="aura-tier mono" id="auraTier">tier: npc 🧍</p>
+          <button class="btn-pop big" id="auraBtn" type="button">TAP TAP TAP</button>
+        </div>
+      </section>
+
+      <!-- RECEIPT -->
+      <section class="card receipt-card" style="--accent: var(--teal)">
+        <div class="receipt" id="receipt">
+          <p class="r-head mono">★ BIRTHDAY RECEIPT ★</p>
+          <p class="r-sub mono">order #1202 · 02/12/2026 · for <span data-name></span></p>
+          <ul class="r-items mono">
+            <li><span>main character energy</span><b>∞</b></li>
+            <li><span>vibes</span><b>immaculate</b></li>
+            <li><span>aura points</span><b>+10,000</b></li>
+            <li><span>rizz</span><b>unmatched</b></li>
+            <li><span>being iconic</span><b>x365</b></li>
+            <li><span>drama (only the fun kind)</span><b>1</b></li>
+            <li><span>cake</span><b>non-negotiable</b></li>
+          </ul>
+          <p class="r-total mono"><span>TOTAL</span><b>1 iconic year</b></p>
+          <p class="r-foot mono">no refunds. no returns. only slay.</p>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PHOTO DUMP -->
+    <section class="photos">
+      <div class="section-head">
+        <h3>the photo dump 📸</h3>
+        <p class="mono">swipe → tap to zoom</p>
+      </div>
+      <div class="photo-row" id="photoRow"></div>
+    </section>
+
+    <!-- MESSAGE -->
+    <section class="message" id="messageSection">
+      <div class="us-photo" id="usPhoto"></div>
+      <div class="chat">
+        <div class="chat-top">
+          <span class="chat-avatar">🫶</span>
+          <div><b>a message for <span data-name></span></b><small class="mono" id="chatStatus">online</small></div>
+        </div>
+        <div class="chat-body" id="chatBody"></div>
+      </div>
+    </section>
+
+    <footer class="party-footer">
+      <button class="btn-pop ghost" id="replayBtn" type="button">↺ replay the chaos</button>
+      <p class="mono tiny">made with way too much effort for <span data-name></span> 💾</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+    <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-nav next" id="lbNext" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/config.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

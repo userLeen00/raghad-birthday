@@ -21,32 +21,32 @@ window.BDAY = {
   // How many candles on the cake
   candles: 5,
 
-  // 📸 Photo dump — files in assets/images/. Order here = order on the page.
+  // 📸 Photo dump — two sliding rows. Photos alternate: 1st → top row, 2nd → bottom row, ...
+  //    The first 5 are the priority ones, so they show up first.
   //    Add { src: "...", caption: "..." } if you ever want a caption on one.
   photos: [
+    { src: "assets/images/photo17.jpg" },
+    { src: "assets/images/photo14.jpg" },
+    { src: "assets/images/us.jpg" },
+    { src: "assets/images/photo19.jpg" },
+    { src: "assets/images/photo5.jpg" },
     { src: "assets/images/photo16.jpg" },
     { src: "assets/images/photo21.jpg" },
     { src: "assets/images/photo2.jpg" },
     { src: "assets/images/photo9.jpg" },
-    { src: "assets/images/photo17.jpg" },
     { src: "assets/images/photo1.jpg" },
     { src: "assets/images/photo6.jpg" },
     { src: "assets/images/photo20.jpg" },
     { src: "assets/images/photo4.jpg" },
     { src: "assets/images/photo13.jpg" },
-    { src: "assets/images/photo19.jpg" },
-    { src: "assets/images/photo5.jpg" },
     { src: "assets/images/photo8.jpg" },
     { src: "assets/images/photo12.jpg" },
-    { src: "assets/images/photo14.jpg" },
     { src: "assets/images/photo10.jpg" },
     { src: "assets/images/photo3.jpg" },
     { src: "assets/images/photo15.jpg" },
     { src: "assets/images/photo11.jpg" }
   ],
 
-  // 🫶 The photo of you two together (featured next to the message)
-  usPhoto: "assets/images/us.jpg",
 
   // 👑 Big profile picture shown in the birthday greeting right after the chaos
   pfpPhoto: "assets/images/pfp.jpg",
@@ -59,7 +59,7 @@ window.BDAY = {
     "thank you for every laugh, every عصير ليمون from دكانة and every random photoshoot 📸",
     "you make literally everything more fun and we're so lucky to have you 🫶",
     "we hope this year gives you everything you deserve and more ✨",
-    "we love you so much 💖 now go eat cake 🍰"
+    "we love you so much 💖"
   ],
 
   // 🗿 Meme images that pop up during the chaos (optional).

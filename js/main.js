@@ -782,21 +782,21 @@
   let lbIndex = 0;
   const loadedPhotos = [];
   function initPhotos() {
-    const row = $('#photoRow');
+    const photos = C.photos || [];
     const bgs = ['var(--purple)', 'var(--orange)', 'var(--teal)', 'var(--pink)', 'var(--yellow)'];
-    (C.photos || []).forEach(function (p, i) {
+    function makeShot(p, i, isCopy) {
       const f = document.createElement('button');
       f.type = 'button';
       f.className = 'shot';
       f.style.setProperty('--bg', bgs[i % bgs.length]);
       f.setAttribute('aria-label', 'Open photo ' + (i + 1));
+      if (isCopy) { f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; }
       const ph = document.createElement('div');
       ph.className = 'placeholder';
-      ph.innerHTML = '<span class="big">📸</span><span>photo coming soon</span><span></span>';
-      ph.lastChild.textContent = p.src;
+      ph.innerHTML = '<span class="big">📸</span>';
       f.appendChild(ph);
       const img = new Image();
-      img.alt = p.caption || '';
+      img.alt = '';
       img.decoding = 'async';
       img.onload = function () {
         ph.remove(); f.prepend(img); loadedPhotos[i] = p;
@@ -804,16 +804,29 @@
         f.classList.toggle('landscape', img.naturalWidth > img.naturalHeight);
       };
       img.src = p.src;
-      if (p.caption) {
-        const cap = document.createElement('span');
-        cap.className = 'cap'; cap.textContent = p.caption;
-        f.appendChild(cap);
-      }
       f.addEventListener('click', function () {
-        if (!loadedPhotos[i]) { toast('this photo is still loading… or hiding 👀'); return; }
+        if (!loadedPhotos[i]) { toast('this photo is still loading… 👀'); return; }
         openLb(i);
       });
-      row.appendChild(f);
+      return f;
+    }
+    // photos alternate between the two rows; each row holds two copies for a seamless loop
+    const buckets = [[], []];
+    photos.forEach(function (p, i) { buckets[i % 2].push(i); });
+    [$('#photoRow1'), $('#photoRow2')].forEach(function (row, r) {
+      const track = document.createElement('div');
+      track.className = 'marquee-track';
+      [false, true].forEach(function (isCopy) {
+        buckets[r].forEach(function (i) { track.appendChild(makeShot(photos[i], i, isCopy)); });
+      });
+      track.style.setProperty('--dur', Math.max(20, buckets[r].length * 5) + 's');
+      row.appendChild(track);
+      let resume = null;
+      row.addEventListener('pointerdown', function () { clearTimeout(resume); row.classList.add('paused'); });
+      function go() { clearTimeout(resume); resume = setTimeout(function () { row.classList.remove('paused'); }, 1500); }
+      row.addEventListener('pointerup', go);
+      row.addEventListener('pointercancel', go);
+      row.addEventListener('pointerleave', go);
     });
 
     const lb = $('#lightbox');
@@ -839,15 +852,6 @@
       if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
       sx = null;
     });
-
-    // featured "us" photo
-    const us = $('#usPhoto');
-    us.innerHTML = '<div class="placeholder"><span class="big">🫶</span><span>our photo goes here</span><span></span></div><span class="tag">us 🫶</span>';
-    $('.placeholder span:last-child', us).textContent = C.usPhoto;
-    const uimg = new Image();
-    uimg.alt = 'Us';
-    uimg.onload = function () { const ph = $('.placeholder', us); if (ph) ph.remove(); us.prepend(uimg); };
-    uimg.src = C.usPhoto;
   }
 
   /* message as chat bubbles, typed when scrolled into view */

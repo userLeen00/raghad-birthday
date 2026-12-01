@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body class="phase-lock">
 
@@ -193,14 +193,14 @@
     <section class="photos">
       <div class="section-head">
         <h3>the photo dump 📸</h3>
-        <p class="mono">swipe → tap any photo</p>
+        <p class="mono">tap any photo to see it big</p>
       </div>
-      <div class="photo-row" id="photoRow"></div>
+      <div class="photo-marquee" id="photoRow1"></div>
+      <div class="photo-marquee reverse" id="photoRow2"></div>
     </section>
 
     <!-- MESSAGE -->
     <section class="message" id="messageSection">
-      <div class="us-photo" id="usPhoto"></div>
       <div class="chat">
         <div class="chat-top">
           <span class="chat-avatar">💬</span>
@@ -227,9 +227,9 @@
 
   <canvas id="confetti" aria-hidden="true"></canvas>
 
-  <script src="js/config.js?v=6"></script>
-  <script src="js/sound.js?v=6"></script>
-  <script src="js/confetti.js?v=6"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/config.js?v=7"></script>
+  <script src="js/sound.js?v=7"></script>
+  <script src="js/confetti.js?v=7"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>

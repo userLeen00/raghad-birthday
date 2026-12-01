@@ -24,9 +24,21 @@ window.BDAY = {
   // 📸 Photo dump — drop the files in assets/images/ with these names
   //    (or change the names here). Add as many as you like.
   photos: [
-    { src: "assets/images/photo1.jpg", caption: "main character arc ☁️" },
-    { src: "assets/images/photo2.jpg", caption: "ate. no crumbs. 😛" },
-    { src: "assets/images/photo3.jpg", caption: "the group chat irl 🫶" }
+    { src: "assets/images/photo1.jpg",  caption: "main character arc ☁️" },
+    { src: "assets/images/photo2.jpg",  caption: "late night drives 🚗" },
+    { src: "assets/images/photo3.jpg",  caption: "the pout is iconic 💋" },
+    { src: "assets/images/photo4.jpg",  caption: "ate. no crumbs. 😛" },
+    { src: "assets/images/photo5.jpg",  caption: "rain can't stop the slay ☔" },
+    { src: "assets/images/photo6.jpg",  caption: "coffee & core memories ☕" },
+    { src: "assets/images/photo7.jpg",  caption: "the OG version ⚽" },
+    { src: "assets/images/photo8.jpg",  caption: "passenger princess 👑" },
+    { src: "assets/images/photo9.jpg",  caption: "the group chat irl 🫶" },
+    { src: "assets/images/photo10.jpg", caption: "blurry but make it cute 📸" },
+    { src: "assets/images/photo11.jpg", caption: "elevator photoshoot era 🪞" },
+    { src: "assets/images/photo12.jpg", caption: "caught laughing in 4k 😂" },
+    { src: "assets/images/photo13.jpg", caption: "twin energy 💙" },
+    { src: "assets/images/photo14.jpg", caption: "the whole squad 💖" },
+    { src: "assets/images/photo15.jpg", caption: "that smile tho ✨" }
   ],
 
   // 🫶 The photo of you two together (featured next to the message)
@@ -35,11 +47,12 @@ window.BDAY = {
   // 💌 Your personal message — one string = one chat bubble.
   //    REPLACE these placeholder lines with your own words.
   message: [
-    "ok so. happy birthday 🎂",
-    "[write your first line here]",
-    "[write the heartfelt part here — this is the bit she'll screenshot]",
-    "[an inside joke goes here]",
-    "love you, never change 🫶"
+    "ok so. happy birthday 🎂🎉",
+    "another year of you being the funniest, prettiest, most iconic person i know (no cap)",
+    "thank you for every laugh, every late night drive, every coffee and every random photoshoot 📸",
+    "you make literally everything more fun and i'm so lucky you're my person 🫶",
+    "may this year give you everything you deserve and more. you're the main character fr ✨",
+    "love you sm, now go eat cake 🍰"
   ],
 
   // 🗿 Meme images that pop up during the chaos (optional).

@@ -631,3 +631,11 @@ body.phase-party .icon-btn { border: 2px solid var(--ink); background: #fff; fon
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .balloon { animation: rise 14s linear forwards !important; }
 }
+
+/* shown only on the ?preview= test link */
+.preview-badge {
+  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 99;
+  background: #ff4fa8; color: #14121f; font-size: 12px; font-weight: 800; text-decoration: none;
+  padding: 8px 14px; border-radius: 999px; border: 2px solid #14121f; white-space: nowrap;
+  max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis;
+}

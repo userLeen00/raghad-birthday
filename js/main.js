@@ -66,6 +66,13 @@
   const clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Amman', hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const dateFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Amman', month: 'long', day: 'numeric' });
   $('#unlockDateLabel').textContent = isPreview ? 'the timer ends' : dateFmt.format(new Date(target)) + ' (Amman time)';
+  if (isPreview) {
+    const badge = document.createElement('a');
+    badge.className = 'preview-badge mono';
+    badge.href = location.pathname;
+    badge.textContent = '🧪 TEST MODE: countdown skipped · tap for the real link';
+    document.body.appendChild(badge);
+  }
   function updateClock() { $('#clock').textContent = 'AMM ' + clockFmt.format(new Date()); }
   updateClock();
   setInterval(updateClock, 1000);

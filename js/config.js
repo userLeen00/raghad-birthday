@@ -34,7 +34,6 @@ window.BDAY = {
     { src: "assets/images/photo20.jpg" },
     { src: "assets/images/photo4.jpg" },
     { src: "assets/images/photo13.jpg" },
-    { src: "assets/images/photo18.jpg" },
     { src: "assets/images/photo19.jpg" },
     { src: "assets/images/photo5.jpg" },
     { src: "assets/images/photo8.jpg" },

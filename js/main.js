@@ -470,10 +470,55 @@
         Sound.play('sparkle');
       }, 250 + i * 330);
     });
-    later(startParty, 250 + steps.length * 330 + 500);
+    later(showCall, 250 + steps.length * 330 + 500);
   }
 
-  $('#skipChaos').addEventListener('click', function () { startParty(); });
+  $('#skipChaos').addEventListener('click', function () { showCall(); });
+
+  /* =========================================================
+     STAGE 2.5 — INCOMING VIDEO CALL (between chaos and party)
+     ========================================================= */
+  const call = $('#call'), callVideo = $('#callVideo');
+  const V = C.videos || {};
+  let callRingTimer = null;
+  function showCall() {
+    clearChaos();
+    if (!V.call) { startParty(); return; }
+    phase = 'call';
+    chaos.hidden = true;
+    call.hidden = false;
+    $('#callRing').hidden = false;
+    $('#callStage').hidden = true;
+    document.title = '📞 incoming call…';
+    if (!callVideo.getAttribute('src')) callVideo.src = V.call;
+    callVideo.onerror = function () { endCall(); };
+    Sound.play('notif');
+    clearInterval(callRingTimer);
+    callRingTimer = setInterval(function () { Sound.play('notif'); }, 1400);
+  }
+  function endCall() {
+    clearInterval(callRingTimer);
+    try { callVideo.pause(); } catch (e) {}
+    call.hidden = true;
+    if (phase !== 'party') startParty();
+  }
+  $('#callAccept').addEventListener('click', function () {
+    clearInterval(callRingTimer);
+    $('#callRing').hidden = true;
+    $('#callStage').hidden = false;
+    callVideo.muted = Sound.isMuted();
+    callVideo.currentTime = 0;
+    const pr = callVideo.play();
+    if (pr && pr.catch) pr.catch(function () { callVideo.muted = true; callVideo.play().catch(endCall); });
+  });
+  $('#callDecline').addEventListener('click', function () {
+    const b = $('#callDecline');
+    b.classList.toggle('nope', false); void b.offsetWidth; b.classList.add('nope');
+    Sound.play('nope');
+    toast('declining is not an option 💀');
+  });
+  callVideo.addEventListener('ended', function () { setTimeout(endCall, 400); });
+  $('#callSkip').addEventListener('click', endCall);
 
   /* =========================================================
      STAGE 3 — PARTY
@@ -485,6 +530,8 @@
     clearInterval(logTimer);
     phase = 'party';
     chaos.hidden = true;
+    call.hidden = true;
+    clearInterval(callRingTimer);
     lock.hidden = true;
     if (gate.isConnected) gate.remove();
     party.hidden = false;
@@ -519,6 +566,8 @@
   function initParty() {
     buildTitle();
     initPfp();
+    initDancer();
+    initPresent();
     initBuddy();
     initCake();
     initAura();
@@ -588,6 +637,65 @@
     });
   }
 
+  /* dancing meme on top of the party */
+  function initDancer() {
+    if (!V.dancer) return;
+    const d = $('#dancer');
+    d.onload = function () { d.hidden = false; };
+    d.src = V.dancer;
+  }
+
+  /* 🎁 the present: unwrap → singing video → balloon pop party */
+  function initPresent() {
+    const zone = $('#presentZone'), btn = $('#presentBtn'), stage = $('#presentStage');
+    const vid = $('#presentVideo'), hint = $('#presentHint');
+    if (!V.present) { zone.hidden = true; return; }
+    vid.src = V.present;
+    let opened = false, songWasOn = false;
+    btn.addEventListener('click', function () {
+      if (opened) return;
+      opened = true;
+      zone.classList.add('opened');
+      Sound.play('whoosh');
+      const r = btn.getBoundingClientRect();
+      Confetti.burst(r.left + r.width / 2, r.top + r.height / 3, 80, { speed: 12 });
+      songWasOn = Sound.isSongOn();
+      Sound.stopSong(); renderMusic();
+      setTimeout(function () {
+        stage.hidden = false;
+        hint.textContent = '🎤 a little song for you…';
+        vid.muted = Sound.isMuted();
+        vid.currentTime = 0;
+        const pr = vid.play();
+        if (pr && pr.catch) pr.catch(function () { vid.muted = true; vid.play().catch(function () {}); });
+      }, 450);
+    });
+    vid.addEventListener('ended', function () {
+      hint.textContent = 'tap the video to play it again 🔁';
+      balloonFinale();
+      if (songWasOn) setTimeout(function () { Sound.startSong(); renderMusic(); }, 2600);
+    });
+    vid.addEventListener('click', function () {
+      if (vid.paused) { vid.muted = Sound.isMuted(); vid.play(); hint.textContent = '🎤 a little song for you…'; }
+      else vid.pause();
+    });
+  }
+
+  function balloonFinale() {
+    // pop every balloon on screen, then a fresh wave that pops itself
+    $$('.balloon:not(.popped)').forEach(function (b, i) { setTimeout(function () { popBalloon(b); }, i * 90); });
+    const wave = [];
+    for (let i = 0; i < 16; i++) {
+      const b = spawnBalloon(true);
+      if (b) wave.push(b);
+    }
+    wave.forEach(function (b, i) { setTimeout(function () { popBalloon(b); }, 900 + i * 140); });
+    Sound.play('airhorn');
+    Confetti.cannons();
+    setTimeout(function () { Confetti.rain(160); }, 700);
+    setTimeout(function () { toast('🎈 BALLOON PARTY 🎈 happy birthday ' + C.name + '!!', 3200); }, 900);
+  }
+
   /* party buddy */
   function initBuddy() {
     const buddy = $('#buddy'), bubble = $('#buddyBubble');
@@ -616,33 +724,40 @@
   /* balloons */
   let popped = 0;
   const BCOLORS = ['#ff5a36', '#7b5cff', '#00c2a8', '#ffd23f', '#ff4fa8', '#3de0ff', '#c6ff3d'];
-  function spawnBalloon() {
+  function popBalloon(b, x, y) {
+    if (!b || b.classList.contains('popped')) return;
+    const r = b.getBoundingClientRect();
+    b.classList.add('popped');
+    Sound.play('pop');
+    Confetti.burst(x == null ? r.left + r.width / 2 : x, y == null ? r.top + r.height / 2 : y, 26, { speed: 7 });
+    popped++;
+    const pc = $('#popCounter');
+    $('#popCount').textContent = popped;
+    pc.classList.toggle('pop', false); void pc.offsetWidth; pc.classList.add('pop');
+    const msg = { 5: '5 balloons. ur on a roll 🎈', 10: '10?? ur on a mission fr', 20: '20 balloons. certified menace 😈', 30: '30. the balloons are scared of u', 50: '50 BALLOONS. legend status 🏆' }[popped];
+    if (msg) { toast(msg); Sound.play('win'); }
+    setTimeout(function () { b.parentNode && b.parentNode.removeChild(b); }, 220);
+  }
+
+  function spawnBalloon(force) {
     const layer = $('#balloons');
-    if (phase !== 'party' || layer.children.length > 12) return;
+    if (phase !== 'party' || (!force && layer.children.length > 12)) return null;
     const b = document.createElement('div');
     b.className = 'balloon';
     b.style.setProperty('--bc', pick(BCOLORS));
-    b.style.setProperty('--dur', rand(9, 15).toFixed(1) + 's');
+    b.style.setProperty('--dur', (force ? rand(3.5, 5) : rand(9, 15)).toFixed(1) + 's');
     b.style.setProperty('--drift', rand(-80, 80).toFixed(0) + 'px');
     b.style.left = rand(2, 92) + 'vw';
-    const s = rand(0.75, 1.15);
-    b.style.width = 62 * s + 'px'; b.style.height = 78 * s + 'px';
+    const sc = rand(0.75, 1.15);
+    b.style.width = 62 * sc + 'px'; b.style.height = 78 * sc + 'px';
+    if (force) b.style.animationDelay = rand(0, 0.4).toFixed(2) + 's';
     b.addEventListener('pointerdown', function (e) {
       e.stopPropagation();
-      if (b.classList.contains('popped')) return;
-      b.classList.add('popped');
-      Sound.play('pop');
-      Confetti.burst(e.clientX, e.clientY, 26, { speed: 7 });
-      popped++;
-      const pc = $('#popCounter');
-      $('#popCount').textContent = popped;
-      pc.classList.remove('pop'); void pc.offsetWidth; pc.classList.add('pop');
-      const msg = { 5: '5 balloons. ur on a roll 🎈', 10: '10?? ur on a mission fr', 20: '20 balloons. certified menace 😈', 30: '30. the balloons are scared of u', 50: '50 BALLOONS. legend status 🏆' }[popped];
-      if (msg) { toast(msg); Sound.play('win'); }
-      setTimeout(function () { b.remove(); }, 220);
+      popBalloon(b, e.clientX, e.clientY);
     });
-    b.addEventListener('animationend', function (e) { if (e.animationName === 'rise') b.remove(); });
+    b.addEventListener('animationend', function (e) { if (e.animationName === 'rise' && b.parentNode) b.parentNode.removeChild(b); });
     layer.appendChild(b);
+    return b;
   }
 
   /* cake + candles + mic */

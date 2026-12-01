@@ -51,6 +51,13 @@ window.BDAY = {
   // 👑 Big profile picture shown in the birthday greeting right after the chaos
   pfpPhoto: "assets/images/pfp.jpg",
 
+  // 🎬 Videos
+  videos: {
+    call: "assets/video/guest.mp4",        // plays as an "incoming video call" after the chaos
+    dancer: "assets/video/dancer.gif",    // dancing meme on top of the party (transparent)
+    present: "assets/video/present.mp4"    // plays when she unwraps the present
+  },
+
   // 💌 Your personal message — one string = one chat bubble.
   //    REPLACE these placeholder lines with your own words.
   message: [

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body class="phase-lock">
 
@@ -86,6 +86,25 @@
     <button id="skipChaos" class="skip mono" type="button">skip the chaos →</button>
   </div>
 
+  <!-- ============ 2.5 INCOMING VIDEO CALL ============ -->
+  <div id="call" class="call" hidden>
+    <div class="call-ring" id="callRing">
+      <p class="mono call-kicker">incoming video call…</p>
+      <div class="call-avatar" aria-hidden="true">⭐</div>
+      <h2 class="call-name">a very special guest</h2>
+      <p class="call-sub mono">has a message for <span data-name></span></p>
+      <div class="call-btns">
+        <button class="call-btn decline" id="callDecline" type="button" aria-label="Decline">✕</button>
+        <button class="call-btn accept" id="callAccept" type="button" aria-label="Accept the call">📞</button>
+      </div>
+    </div>
+    <div class="call-stage" id="callStage" hidden>
+      <video id="callVideo" class="call-video" playsinline preload="auto"></video>
+      <p class="call-live mono">● LIVE</p>
+    </div>
+    <button id="callSkip" class="skip mono" type="button">skip →</button>
+  </div>
+
   <!-- ============ 3. CELEBRATION ============ -->
   <main id="party" class="screen party" hidden>
     <div id="balloons" class="balloons" aria-hidden="true"></div>
@@ -128,6 +147,22 @@
           </button>
         </div>
       </div>
+    </section>
+
+    <img class="dancer" id="dancer" alt="" aria-hidden="true" hidden>
+
+    <section class="present-zone" id="presentZone">
+      <p class="mono present-kicker">📦 1 package delivered for <span data-name></span></p>
+      <div class="present-wrap">
+        <button class="present" id="presentBtn" type="button" aria-label="Open your present">
+          <span class="p-lid"><span class="p-bow"></span></span>
+          <span class="p-box"></span>
+        </button>
+        <div class="present-stage" id="presentStage" hidden>
+          <video id="presentVideo" playsinline preload="auto"></video>
+        </div>
+      </div>
+      <p class="present-hint mono" id="presentHint">tap to unwrap 🎀</p>
     </section>
 
     <div class="pop-counter mono" id="popCounter">🎈 popped: <b id="popCount">0</b></div>
@@ -227,9 +262,9 @@
 
   <canvas id="confetti" aria-hidden="true"></canvas>
 
-  <script src="js/config.js?v=7"></script>
-  <script src="js/sound.js?v=7"></script>
-  <script src="js/confetti.js?v=7"></script>
-  <script src="js/main.js?v=7"></script>
+  <script src="js/config.js?v=9"></script>
+  <script src="js/sound.js?v=9"></script>
+  <script src="js/confetti.js?v=9"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>

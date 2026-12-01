@@ -683,3 +683,69 @@ body.phase-party .icon-btn { border: 2px solid var(--ink); background: #fff; fon
   .marquee-track { animation: none !important; }
   .photo-marquee { overflow-x: auto; }
 }
+
+/* ---------- INCOMING VIDEO CALL ---------- */
+.call {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px;
+  background: radial-gradient(circle at 50% 30%, #2a1f55 0%, var(--night) 70%); color: #fff;
+}
+.call-ring { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.call-kicker { color: var(--lime); font-size: 14px; margin: 0 0 22px; animation: blink 1.2s steps(2) infinite; }
+.call-avatar {
+  width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center; font-size: 64px;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  box-shadow: 0 0 0 0 rgba(198,255,61,.6); animation: ring 1.4s ease-out infinite;
+}
+.call-name { font-size: clamp(30px, 7vw, 44px); margin: 22px 0 6px; font-weight: 800; letter-spacing: -.02em; }
+.call-sub { color: #bdbad6; margin: 0 0 46px; font-size: 14px; }
+.call-btns { display: flex; gap: 70px; }
+.call-btn { width: 74px; height: 74px; border-radius: 50%; border: 0; font-size: 30px; color: #fff; display: grid; place-items: center; }
+.call-btn.decline { background: #ff3b30; }
+.call-btn.accept { background: #34c759; animation: wobble 1s ease-in-out infinite; box-shadow: 0 0 30px rgba(52,199,89,.6); }
+.call-btn.nope { animation: shake .4s; }
+.call-stage { position: relative; width: min(92vw, calc(82svh * .64)); }
+.call-video { display: block; width: 100%; max-height: 82svh; border-radius: 26px; border: 4px solid #fff; background: #000; object-fit: cover; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.call-live { position: absolute; top: 14px; left: 14px; margin: 0; background: #ff3b30; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+@keyframes ring { to { box-shadow: 0 0 0 36px rgba(198,255,61,0); } }
+
+/* ---------- DANCING MEME ---------- */
+.dancer {
+  position: fixed; z-index: 22; top: 64px; right: 8px; width: clamp(90px, 12vw, 150px); height: auto;
+  pointer-events: none; filter: drop-shadow(4px 4px 0 rgba(20,18,31,.25));
+}
+
+/* ---------- PRESENT ---------- */
+.present-zone { text-align: center; margin: 10px 0 30px; padding: 26px 16px 30px; border: 3px dashed var(--ink); border-radius: var(--radius); background: rgba(255,255,255,.55); }
+.present-kicker { margin: 0 0 18px; font-size: 14px; font-weight: 700; }
+.present-wrap { position: relative; display: grid; place-items: center; min-height: 230px; }
+.present { position: relative; width: 210px; height: 210px; border: 0; background: none; padding: 0; animation: giftWiggle 2.2s ease-in-out infinite; }
+.p-box {
+  position: absolute; left: 15px; right: 15px; bottom: 0; height: 140px; border: 4px solid var(--ink); border-radius: 10px;
+  background: linear-gradient(90deg, transparent 42%, var(--yellow) 42% 58%, transparent 58%), var(--purple);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.p-lid {
+  position: absolute; left: 0; right: 0; top: 46px; height: 46px; border: 4px solid var(--ink); border-radius: 10px; z-index: 2;
+  background: linear-gradient(90deg, transparent 42%, var(--yellow) 42% 58%, transparent 58%), var(--pink);
+  transition: transform .6s cubic-bezier(.3,1.4,.5,1), opacity .6s;
+}
+.p-bow { position: absolute; left: 50%; top: -40px; width: 0; height: 0; }
+.p-bow::before, .p-bow::after {
+  content: ""; position: absolute; top: 0; width: 46px; height: 38px; background: var(--yellow); border: 4px solid var(--ink); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+.p-bow::before { right: 0; transform: rotate(-25deg); transform-origin: right bottom; }
+.p-bow::after { left: 0; transform: rotate(25deg); transform-origin: left bottom; }
+.present-zone.opened .present { animation: none; pointer-events: none; }
+.present-zone.opened .p-lid { transform: translate(60px, -160px) rotate(40deg); opacity: 0; }
+.present-zone.opened .p-box { animation: boxDrop .5s .2s forwards; }
+.present-stage { position: absolute; inset: auto; z-index: 3; animation: stageIn .6s cubic-bezier(.2,1.5,.4,1); }
+.present-stage video {
+  display: block; width: min(78vw, 340px); aspect-ratio: 1; object-fit: cover; cursor: pointer;
+  border: 4px solid var(--ink); border-radius: 26px; box-shadow: 7px 7px 0 var(--ink); background: #000;
+}
+.present-zone.opened .present-wrap { min-height: min(78vw, 340px); }
+.present-hint { margin: 16px 0 0; font-size: 14px; color: #5d5872; }
+@keyframes giftWiggle { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-6deg) scale(1.03); } 85% { transform: rotate(6deg) scale(1.03); } 92% { transform: rotate(-3deg); } }
+@keyframes boxDrop { to { transform: translateY(40px) scale(.6); opacity: 0; } }
+@keyframes stageIn { from { transform: scale(.2) rotate(-12deg); opacity: 0; } }
+@media (max-width: 720px) { .dancer { top: 58px; } }

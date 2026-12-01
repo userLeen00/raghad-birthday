@@ -509,6 +509,8 @@
     setTimeout(function () { Confetti.rain(140); }, 900);
 
     if (!partyReady) { partyReady = true; initParty(); }
+    const pfpEl = $('#pfp');
+    pfpEl.classList.remove('pop'); void pfpEl.offsetWidth; pfpEl.classList.add('pop');
     clearInterval(balloonTimer);
     for (let i = 0; i < 6; i++) setTimeout(spawnBalloon, i * 280);
     balloonTimer = setInterval(spawnBalloon, 1500);
@@ -516,6 +518,7 @@
 
   function initParty() {
     buildTitle();
+    initPfp();
     initBuddy();
     initCake();
     initAura();
@@ -569,12 +572,28 @@
     });
   }
 
+  /* big profile picture */
+  function initPfp() {
+    const el = $('#pfp');
+    el.innerHTML = '<span class="pfp-fallback">🎂</span>';
+    if (!C.pfpPhoto) return;
+    const img = new Image();
+    img.alt = C.name;
+    img.onload = function () { el.innerHTML = ''; el.appendChild(img); };
+    img.src = C.pfpPhoto;
+    el.addEventListener('click', function () {
+      const r = el.getBoundingClientRect();
+      Confetti.burst(r.left + r.width / 2, r.top + r.height / 2, 60, { speed: 11 });
+      Sound.play('win');
+    });
+  }
+
   /* party buddy */
   function initBuddy() {
     const buddy = $('#buddy'), bubble = $('#buddyBubble');
     const LINES = [
       'it\'s ur day!! 🥳', 'slay queen 👑', 'no thoughts just cake', 'ur aura is insane rn',
-      'main character behavior', 'ate and left no crumbs', 'certified birthday icon ✨',
+      'birthday girl behavior', 'ate and left no crumbs', 'certified birthday icon ✨',
       'one year older, 10x cooler', 'the girlies are celebrating', 'this is ur era fr',
       'stop poking me 😭', 'ok one more poke', 'i\'m literally just a guy', 'W birthday 🏆'
     ];
@@ -770,7 +789,7 @@
       f.type = 'button';
       f.className = 'shot';
       f.style.setProperty('--bg', bgs[i % bgs.length]);
-      f.setAttribute('aria-label', 'Open photo: ' + (p.caption || 'photo ' + (i + 1)));
+      f.setAttribute('aria-label', 'Open photo ' + (i + 1));
       const ph = document.createElement('div');
       ph.className = 'placeholder';
       ph.innerHTML = '<span class="big">📸</span><span>photo coming soon</span><span></span>';
@@ -779,7 +798,11 @@
       const img = new Image();
       img.alt = p.caption || '';
       img.decoding = 'async';
-      img.onload = function () { ph.remove(); f.prepend(img); loadedPhotos[i] = p; };
+      img.onload = function () {
+        ph.remove(); f.prepend(img); loadedPhotos[i] = p;
+        f.classList.add('loaded');
+        f.classList.toggle('landscape', img.naturalWidth > img.naturalHeight);
+      };
       img.src = p.src;
       if (p.caption) {
         const cap = document.createElement('span');
@@ -855,6 +878,7 @@
           t.remove();
           const m = document.createElement('div');
           m.className = 'msg';
+          m.dir = 'auto';
           m.textContent = lines[i++];
           body.appendChild(m);
           Sound.play('notif');

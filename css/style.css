@@ -313,7 +313,27 @@ body.phase-party .icon-btn { border: 2px solid var(--ink); background: #fff; fon
 .hint { font-size: 13px; color: #6b6680; }
 
 /* buddy character */
-.buddy-wrap { display: flex; flex-direction: column; align-items: center; position: relative; }
+.hero-visual { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pfp-wrap { position: relative; width: clamp(250px, 32vw, 390px); aspect-ratio: 1; }
+.pfp-ring { position: absolute; inset: -4%; width: 108%; height: 108%; animation: spin 16s linear infinite; overflow: visible; }
+.pfp-ring text { font-family: var(--mono); font-weight: 800; font-size: 13px; fill: var(--ink); }
+.pfp {
+  position: absolute; inset: 11%; border-radius: 50%; overflow: hidden; cursor: pointer;
+  border: 5px solid var(--ink); background: var(--yellow); display: grid; place-items: center;
+  box-shadow: 0 0 0 8px var(--pink), 0 0 0 13px var(--ink), 10px 12px 0 13px var(--purple);
+}
+.pfp.pop { animation: pfpIn 1s cubic-bezier(.2,1.6,.4,1) both .25s; }
+.pfp img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.pfp-fallback { font-size: 90px; }
+.pfp-crown { position: absolute; top: -2%; right: 8%; font-size: clamp(44px, 5vw, 62px); transform: rotate(20deg); filter: drop-shadow(3px 3px 0 var(--ink)); animation: crown 1.8s ease-in-out infinite; pointer-events: none; }
+.pfp-tag {
+  position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%) rotate(-3deg); white-space: nowrap;
+  background: var(--lime); border: 2.5px solid var(--ink); border-radius: 999px; padding: 6px 12px;
+  font-size: 12px; font-weight: 800; box-shadow: 3px 3px 0 var(--ink);
+}
+.buddy-wrap { display: flex; flex-direction: row; align-items: center; gap: 10px; position: relative; zoom: .62; margin-top: 10px; }
+.buddy-wrap .bubble { margin: 0; }
+.buddy-wrap .bubble::after { left: auto; right: -12px; bottom: 50%; transform: translateY(50%) rotate(-45deg); }
 .bubble {
   position: relative; background: #fff; border: 3px solid var(--ink); border-radius: 18px;
   padding: 10px 16px; font-weight: 800; font-size: 18px; box-shadow: 4px 4px 0 var(--ink);
@@ -496,13 +516,15 @@ body.phase-party .icon-btn { border: 2px solid var(--ink); background: #fff; fon
   scrollbar-width: thin; -webkit-overflow-scrolling: touch;
 }
 .shot {
-  flex: 0 0 clamp(230px, 30vw, 320px); scroll-snap-align: start; position: relative; margin: 0;
-  aspect-ratio: 4 / 5; border: 3px solid var(--ink); border-radius: var(--radius); overflow: hidden;
+  flex: 0 0 auto; scroll-snap-align: start; position: relative; margin: 0;
+  height: clamp(300px, 44vw, 420px); width: calc(clamp(300px, 44vw, 420px) * .75);
+  border: 3px solid var(--ink); border-radius: var(--radius); overflow: hidden;
   background: var(--bg, var(--purple)); box-shadow: 6px 6px 0 var(--ink); padding: 0; cursor: zoom-in;
   transition: transform .2s;
 }
 .shot:hover { transform: translateY(-4px) rotate(-1deg); }
-.shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot.loaded { width: auto; }
+.shot img { height: 100%; width: auto; max-width: 86vw; object-fit: cover; display: block; }
 .shot .cap {
   position: absolute; left: 12px; bottom: 12px; background: #fff; border: 2.5px solid var(--ink); border-radius: 999px;
   padding: 6px 12px; font-weight: 800; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-3deg);
@@ -569,11 +591,10 @@ body.phase-party .icon-btn { border: 2px solid var(--ink); background: #fff; fon
 }
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; text-align: left; min-height: 0; padding-top: 10px; }
-  .buddy-wrap { order: -1; flex-direction: row; justify-content: center; gap: 10px; }
-  .buddy-wrap .bubble { margin: 0; font-size: 15px; }
-  .buddy-wrap .bubble::after { left: auto; right: -12px; bottom: 50%; transform: translateY(50%) rotate(-45deg); }
-  .buddy { transform-origin: center; width: 180px; height: 230px; zoom: .7; }
-  .buddy-label { display: none; }
+  .hero-visual { order: -1; margin-top: 18px; }
+  .pfp-wrap { width: min(78vw, 320px); }
+  .buddy-wrap { zoom: .55; }
+  .shot { height: 300px; width: 225px; }
   .cards { grid-template-columns: 1fr; }
   .receipt-card { grid-column: auto; }
   .message { grid-template-columns: 1fr; }
@@ -623,6 +644,8 @@ body.phase-party .icon-btn { border: 2px solid var(--ink); background: #fff; fon
 @keyframes smoke { to { transform: translateY(-50px) scale(3); opacity: 0; } }
 @property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes auraSpin { to { --spin: 360deg; } }
+@keyframes pfpIn { from { transform: scale(0) rotate(-25deg); opacity: 0; } 70% { transform: scale(1.08) rotate(3deg); } }
+@keyframes crown { 50% { transform: rotate(8deg) translateY(-8px); } }
 @keyframes msgIn { from { transform: translateY(14px) scale(.9); opacity: 0; } }
 @keyframes typing { 50% { transform: translateY(-5px); opacity: .4; } }
 @keyframes spark { to { transform: translateY(-60px) scale(1.4) rotate(30deg); opacity: 0; } }

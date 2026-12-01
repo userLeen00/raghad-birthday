@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body class="phase-lock">
 
@@ -96,7 +96,7 @@
         <h1 class="hb-title" id="hbTitle" aria-label="Happy birthday"></h1>
         <h2 class="hb-name"><span data-name></span><span class="name-star" aria-hidden="true">✦</span></h2>
         <div class="stickers" aria-hidden="true">
-          <span class="sticker s1">main character</span>
+          <span class="sticker s1">birthday girl 🎀</span>
           <span class="sticker s2">it's ur era ✨</span>
           <span class="sticker s3">aura +1000</span>
           <span class="sticker s4">no cap 🧢</span>
@@ -104,19 +104,29 @@
         <p class="hint mono">tap literally anything. everything does something.</p>
       </div>
 
-      <div class="buddy-wrap">
-        <div class="bubble" id="buddyBubble">it's ur day!! 🥳</div>
-        <button class="buddy dance-1" id="buddy" type="button" aria-label="Poke the party buddy">
-          <span class="hat"><span class="pom"></span></span>
-          <span class="body">
-            <span class="eye l"></span><span class="eye r"></span>
-            <span class="blush l"></span><span class="blush r"></span>
-            <span class="mouth"></span>
-          </span>
-          <span class="arm l"></span><span class="arm r"></span>
-          <span class="leg l"></span><span class="leg r"></span>
-        </button>
-        <p class="buddy-label mono">↑ poke the party buddy</p>
+      <div class="hero-visual">
+        <div class="pfp-wrap">
+          <svg class="pfp-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="pfpCircle" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs>
+            <text><textPath href="#pfpCircle" textLength="560">✦ BIRTHDAY GIRL ✦ BIRTHDAY GIRL ✦ BIRTHDAY GIRL </textPath></text>
+          </svg>
+          <div class="pfp" id="pfp"></div>
+          <span class="pfp-crown" aria-hidden="true">👑</span>
+          <span class="pfp-tag mono">@<span data-name></span> · birthday mode</span>
+        </div>
+        <div class="buddy-wrap">
+          <div class="bubble" id="buddyBubble">it's ur day!! 🥳</div>
+          <button class="buddy dance-1" id="buddy" type="button" aria-label="Poke the party buddy">
+            <span class="hat"><span class="pom"></span></span>
+            <span class="body">
+              <span class="eye l"></span><span class="eye r"></span>
+              <span class="blush l"></span><span class="blush r"></span>
+              <span class="mouth"></span>
+            </span>
+            <span class="arm l"></span><span class="arm r"></span>
+            <span class="leg l"></span><span class="leg r"></span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -164,7 +174,7 @@
           <p class="r-head mono">★ BIRTHDAY RECEIPT ★</p>
           <p class="r-sub mono">order #1202 · 02/12/2026 · for <span data-name></span></p>
           <ul class="r-items mono">
-            <li><span>main character energy</span><b>∞</b></li>
+            <li><span>iconic energy</span><b>∞</b></li>
             <li><span>vibes</span><b>immaculate</b></li>
             <li><span>aura points</span><b>+10,000</b></li>
             <li><span>rizz</span><b>unmatched</b></li>
@@ -183,7 +193,7 @@
     <section class="photos">
       <div class="section-head">
         <h3>the photo dump 📸</h3>
-        <p class="mono">swipe → tap to zoom</p>
+        <p class="mono">swipe → tap any photo</p>
       </div>
       <div class="photo-row" id="photoRow"></div>
     </section>
@@ -193,8 +203,8 @@
       <div class="us-photo" id="usPhoto"></div>
       <div class="chat">
         <div class="chat-top">
-          <span class="chat-avatar">🫶</span>
-          <div><b>a message for <span data-name></span></b><small class="mono" id="chatStatus">online</small></div>
+          <span class="chat-avatar">💬</span>
+          <div><b>the group chat 💬 → <span data-name></span></b><small class="mono" id="chatStatus">online</small></div>
         </div>
         <div class="chat-body" id="chatBody"></div>
       </div>
@@ -217,9 +227,9 @@
 
   <canvas id="confetti" aria-hidden="true"></canvas>
 
-  <script src="js/config.js?v=4"></script>
-  <script src="js/sound.js?v=4"></script>
-  <script src="js/confetti.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/sound.js?v=5"></script>
+  <script src="js/confetti.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

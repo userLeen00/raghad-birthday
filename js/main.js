@@ -778,7 +778,7 @@
       f.appendChild(ph);
       const img = new Image();
       img.alt = p.caption || '';
-      img.loading = 'lazy';
+      img.decoding = 'async';
       img.onload = function () { ph.remove(); f.prepend(img); loadedPhotos[i] = p; };
       img.src = p.src;
       if (p.caption) {

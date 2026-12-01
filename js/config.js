@@ -24,10 +24,9 @@ window.BDAY = {
   // 📸 Photo dump — drop the files in assets/images/ with these names
   //    (or change the names here). Add as many as you like.
   photos: [
-    { src: "assets/images/photo1.jpg", caption: "certified icon" },
-    { src: "assets/images/photo2.jpg", caption: "main character arc" },
-    { src: "assets/images/photo3.jpg", caption: "no thoughts just vibes" },
-    { src: "assets/images/photo4.jpg", caption: "ate. no crumbs." }
+    { src: "assets/images/photo1.jpg", caption: "main character arc ☁️" },
+    { src: "assets/images/photo2.jpg", caption: "ate. no crumbs. 😛" },
+    { src: "assets/images/photo3.jpg", caption: "the group chat irl 🫶" }
   ],
 
   // 🫶 The photo of you two together (featured next to the message)
